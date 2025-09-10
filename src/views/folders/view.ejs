@@ -1,0 +1,92 @@
+<%- include('../partials/header', { title: title }) %>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/folders">Folders</a></li>
+                <% if (folder.parent) { %>
+                    <li class="breadcrumb-item"><a href="/folders/<%= folder.parent.id %>"><%= folder.parent.name %></a></li>
+                <% } %>
+                <li class="breadcrumb-item active" aria-current="page"><%= folder.name %></li>
+            </ol>
+        </nav>
+        <h2>
+            <i class="bi bi-folder-fill text-warning"></i>
+            <%= folder.name %>
+        </h2>
+    </div>
+    <div>
+        <a href="/files/upload?folderId=<%= folder.id %>" class="btn btn-success me-2">Upload File Here</a>
+        <a href="/folders/create?parentId=<%= folder.id %>" class="btn btn-primary me-2">Create Subfolder</a>
+        <a href="/folders/<%= folder.id %>/edit" class="btn btn-outline-secondary">Edit</a>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Subfolders -->
+    <% if (folder.children && folder.children.length > 0) { %>
+    <div class="col-12 mb-4">
+        <h4>Subfolders</h4>
+        <div class="row">
+            <% folder.children.forEach(child => { %>
+            <div class="col-md-3 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h6 class="card-title">
+                            <i class="bi bi-folder text-warning"></i>
+                            <%= child.name %>
+                        </h6>
+                        <a href="/folders/<%= child.id %>" class="btn btn-sm btn-outline-primary">View</a>
+                    </div>
+                </div>
+            </div>
+            <% }); %>
+        </div>
+    </div>
+    <% } %>
+
+    <!-- Files -->
+    <% if (folder.files && folder.files.length > 0) { %>
+    <div class="col-12">
+        <h4>Files</h4>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Size</th>
+                        <th>Uploaded</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% folder.files.forEach(file => { %>
+                    <tr>
+                        <td><%= file.name %></td>
+                        <td><%= (file.size / 1024).toFixed(2) %> KB</td>
+                        <td><%= file.createdAt.toLocaleDateString() %></td>
+                        <td>
+                            <a href="/files/download/<%= file.id %>" class="btn btn-sm btn-success">Download</a>
+                            <a href="/files/view/<%= file.id %>" class="btn btn-sm btn-info">View</a>
+                        </td>
+                    </tr>
+                    <% }); %>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <% } %>
+
+    <!-- Empty state -->
+    <% if ((!folder.children || folder.children.length === 0) && 
+           (!folder.files || folder.files.length === 0)) { %>
+    <div class="col-12">
+        <div class="alert alert-info">
+            This folder is empty. 
+            <a href="/files/upload?folderId=<%= folder.id %>">Upload a file</a> or 
+            <a href="/folders/create?parentId=<%= folder.id %>">create a subfolder</a>.
+        </div>
+    </div>
+    <% } %>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,46 @@
+<%- include('../partials/header', { title: 'My Folders' }) %>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>My Folders</h2>
+    <div>
+        <a href="/files" class="btn btn-outline-primary me-2">My Files</a>
+        <a href="/folders/create" class="btn btn-primary">Create Folder</a>
+    </div>
+</div>
+
+<% if (error) { %>
+    <div class="alert alert-danger"><%= error %></div>
+<% } %>
+
+<% if (folders && folders.length > 0) { %>
+    <div class="row">
+        <% folders.forEach(folder => { %>
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bi bi-folder-fill text-warning"></i>
+                        <%= folder.name %>
+                    </h5>
+                    <p class="card-text">
+                        <small class="text-muted">
+                            <%= folder._count.files %> files, 
+                            <%= folder._count.children %> subfolders
+                        </small>
+                    </p>
+                    <div class="btn-group btn-group-sm">
+                        <a href="/folders/<%= folder.id %>" class="btn btn-outline-primary">View</a>
+                        <a href="/folders/<%= folder.id %>/edit" class="btn btn-outline-secondary">Edit</a>
+                        <a href="/folders/<%= folder.id %>/delete" class="btn btn-outline-danger">Delete</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% }); %>
+    </div>
+<% } else { %>
+    <div class="alert alert-info">
+        You haven't created any folders yet. 
+        <a href="/folders/create">Create your first folder</a> to organize your files.
+    </div>
+<% } %>
+<%- include('../partials/footer') %>

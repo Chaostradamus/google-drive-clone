@@ -1,0 +1,50 @@
+<%- include('../partials/header', { title: 'Upload File' }) %>
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center">Upload File</h3>
+                <% if (currentFolder) { %>
+                    <p class="text-center text-muted mb-0">Uploading to: <%= currentFolder.name %></p>
+                <% } %>
+            </div>
+            <div class="card-body">
+                <% if (error) { %>
+                    <div class="alert alert-danger"><%= error %></div>
+                <% } %>
+                
+                <form action="/files/upload" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Select File</label>
+                        <input type="file" class="form-control" id="file" name="file" required>
+                    </div>
+                    
+                    <% if (!currentFolder) { %>
+                    <div class="mb-3">
+                        <label for="folderId" class="form-label">Select Folder (Optional)</label>
+                        <select class="form-select" id="folderId" name="folderId">
+                            <option value="">Root Directory</option>
+                            <% folders.forEach(folder => { %>
+                                <option value="<%= folder.id %>"><%= folder.name %></option>
+                            <% }); %>
+                        </select>
+                    </div>
+                    <% } else { %>
+                        <input type="hidden" name="folderId" value="<%= currentFolder.id %>">
+                    <% } %>
+                    
+                    <button type="submit" class="btn btn-primary w-100">Upload File</button>
+                </form>
+                
+                <div class="mt-3">
+                    <% if (currentFolder) { %>
+                        <a href="/folders/<%= currentFolder.id %>" class="btn btn-outline-secondary">Back to Folder</a>
+                    <% } else { %>
+                        <a href="/files" class="btn btn-outline-secondary">Back to Files</a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>

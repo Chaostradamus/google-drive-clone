@@ -1,0 +1,53 @@
+<%- include('../partials/header', { title: title }) %>
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-header">
+        <h3 class="text-center">File Details</h3>
+      </div>
+      <div class="card-body">
+        <% if (file) { %>
+        <div class="mb-3"><strong>Name:</strong> <%= file.name %></div>
+        <div class="mb-3">
+          <strong>Size:</strong> <%= (file.size / 1024).toFixed(2) %> KB
+        </div>
+        <div class="mb-3"><strong>Type:</strong> <%= file.mimeType %></div>
+        <div class="mb-3">
+          <strong>Folder:</strong> <%= file.folder ? file.folder.name : 'Root'
+          %>
+        </div>
+        <div class="mb-3">
+          <strong>Uploaded:</strong> <%= file.createdAt.toLocaleString() %>
+        </div>
+        <div class="mb-3">
+          <strong>Uploaded by:</strong> <%= file.user.name %> (<%=
+          file.user.email %>)
+        </div>
+        <!-- Add this to the file details view -->
+        <div class="mb-3">
+          <strong>Storage:</strong>
+          <span class="badge bg-success">Cloud Storage</span>
+        </div>
+        <div class="mb-3">
+          <strong>Cloud URL:</strong>
+          <a href="<%= file.url %>" target="_blank" class="text-break"
+            ><%= file.url %></a
+          >
+        </div>
+
+        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+          <a
+            href="/files/download/<%= file.id %>"
+            class="btn btn-success me-md-2"
+            >Download</a
+          >
+          <a href="/files" class="btn btn-outline-secondary">Back to Files</a>
+        </div>
+        <% } else { %>
+        <div class="alert alert-danger">File not found.</div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

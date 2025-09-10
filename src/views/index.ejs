@@ -1,0 +1,13 @@
+<%- include('partials/header', { title: 'Google Drive Clone - Home' }) %>
+<div class="row">
+    <div class="col-12">
+        <div class="jumbotron">
+            <h1 class="display-4">Welcome to Google Drive Clone!</h1>
+            <p class="lead">Your personal cloud storage solution.</p>
+            <hr class="my-4">
+            <p>You are logged in as: <strong><%= user.name %></strong> (<%= user.email %>)</p>
+            <a class="btn btn-primary btn-lg" href="#" role="button">Upload Files</a>
+        </div>
+    </div>
+</div>
+<%- include('partials/footer') %>

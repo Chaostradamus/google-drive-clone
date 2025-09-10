@@ -1,0 +1,39 @@
+<%- include('../partials/header', { title: 'Delete Folder' }) %>
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="text-center text-danger">Delete Folder</h3>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <strong>Warning:</strong> Are you sure you want to delete the folder 
+                    "<strong><%= folder.name %></strong>"?
+                </div>
+
+                <% if (folder._count.files > 0 || folder._count.children > 0) { %>
+                <div class="alert alert-danger">
+                    <strong>This action will also delete:</strong>
+                    <ul>
+                        <% if (folder._count.files > 0) { %>
+                            <li><%= folder._count.files %> file(s)</li>
+                        <% } %>
+                        <% if (folder._count.children > 0) { %>
+                            <li><%= folder._count.children %> subfolder(s) and all their contents</li>
+                        <% } %>
+                    </ul>
+                    This action cannot be undone!
+                </div>
+                <% } %>
+
+                <form action="/folders/<%= folder.id %>/delete" method="POST">
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="/folders/<%= folder.id %>" class="btn btn-secondary me-md-2">Cancel</a>
+                        <button type="submit" class="btn btn-danger">Delete Forever</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<%- include('../partials/footer') %>
